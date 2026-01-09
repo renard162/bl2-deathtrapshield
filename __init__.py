@@ -134,7 +134,11 @@ class DeathtrapShield(SDKMod):
         """
         Resets the currently equipped shield if it's a DT shield.
         """
-        equippedShield: unrealsdk.UObject = playerPawn.EquippedItems
+        equippedShield: unrealsdk.UObject|None = None
+        for item in playerPawn.EquippedItems:
+            if self._isValidShield(item):
+                continue
+            equippedShield = item
         if equippedShield is None:
             return
         if self._isValidShield(equippedShield) is True and equippedShield.GetMark() == 3:
